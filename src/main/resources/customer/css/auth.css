@@ -1,0 +1,279 @@
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Dancing+Script:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+/* ===== Section: Sale Banner ===== */
+.custom-breadcrumb {
+    background: transparent;
+    font-size: 16px;
+}
+
+.custom-breadcrumb li {
+    display: inline-flex;
+    margin-left: 10px;
+    margin-top: 4%;
+    align-items: center;
+}
+
+.custom-breadcrumb a {
+    color: #b1b1b1;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.custom-breadcrumb a:hover {
+    color: #1bcb00;
+    text-decoration: underline;
+}
+
+.custom-breadcrumb span {
+    margin: 0 6px;
+    color: #6c757d;
+}
+
+.custom-breadcrumb .active {
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .banner {
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    .discount-badge {
+        position: relative;
+        margin: 0 auto 15px;
+    }
+}
+
+/* Auth */
+.auth-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to bottom right, #ffffff, #efffef);
+}
+
+.auth-box {
+    width: 480px;
+    min-height: 500px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.1);
+    padding: 60px 50px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.auth-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+}
+
+
+.auth-box h3 {
+    font-weight: 600;
+    margin-bottom: 30px;
+    font-size: 26px;
+}
+
+
+.form-control {
+    height: 50px;
+    border-radius: 8px;
+    box-shadow: none;
+    margin-bottom: 20px;
+    font-size: 15px;
+    padding-left: 15px;
+    border: 1px solid #ddd;
+}
+
+.form-control:focus {
+    border-color: #00B207;
+    box-shadow: 0 0 0 3px rgba(0, 178, 7, 0.1);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper i {
+    position: absolute;
+    right: 18px;
+    top: 15px;
+    color: #888;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.password-wrapper i:hover {
+    color: #00B207;
+}
+
+.form-check-label {
+    font-size: 14px;
+    color: #666;
+}
+
+.form-check-label a {
+    color: #00B207;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.form-check-label a:hover {
+    text-decoration: underline;
+}
+
+.btn-login {
+    background-color: #13cc19 !important;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 0;
+    font-weight: 500 !important;
+    font-size: 18px !important;
+    transition: all 0.3s;
+}
+
+.btn-login:hover {
+    background-color: #009a06;
+}
+
+.register-text {
+    margin-top: 25px;
+    font-size: 15px;
+    color: #333;
+}
+
+.register-text a {
+    color: #00B207;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+.auth-box .forgot a {
+    font-size: 14px;
+    color: #666;
+    text-decoration: none;
+}
+
+.auth-box .forgot a:hover {
+    color: #00B207;
+}
+
+/* Custom Footer */
+
+.footer-content {
+    background-color: #1A1A1A;
+    padding: 70px 0 40px 0;
+}
+
+.footer-content h6 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.footer-content a {
+    color: #999999;
+    text-decoration: none;
+    display: block;
+    padding: 6px 0;
+    transition: all 0.3s ease;
+}
+
+.footer-content a:hover {
+    color: #ffffff;
+    transform: scale(1.05);
+    padding-left: 5px;
+}
+
+.footer-content p {
+    color: #aaaaaa;
+    line-height: 1.7;
+}
+
+
+.footer-content .col-md-3,
+.footer-content .col-md-2 {
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+
+.footer-content .d-flex.align-items-center {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: #ddd;
+}
+
+
+.text-contact {
+    color: #26b14c;
+    transition: color 0.3s ease;
+}
+
+.text-contact:hover {
+    color: #fff;
+}
+
+
+.app-buttons img,
+.payment-icons img {
+    filter: grayscale(100%);
+    opacity: 0.85;
+    transition: all 0.3s ease;
+}
+
+.payment-icons img:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.btn-download {
+    width: 155px !important;
+    height: 60px !important;
+    background-color: #545454 !important;
+    margin-top: 15px;
+}
+
+.btn-download img {
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    margin-top: 8px;
+}
+
+.btn-download:hover {
+    transform: scale(1.05);
+}
+
+.social-icons a {
+    text-decoration: none;
+    color: #999;
+    margin-right: 12px;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+}
+
+.social-icons a:hover {
+    color: #fff;
+    background-color: #00cb1e;
+    transform: scale(1.1);
+}
