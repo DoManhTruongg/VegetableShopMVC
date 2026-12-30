@@ -141,11 +141,11 @@ public class ProductService {
 			}
 		}
 
-		// ✅ Cập nhật lại sum (số lượng item)
+		
 		cart.setSum(calculateCartSum(cart));
 		cartRepository.save(cart);
 
-		// ✅ Lưu lại session cho đồng bộ
+		
 		session.setAttribute("cart", cart);
 		session.setAttribute("sum", cart.getSum());
 	}
@@ -175,11 +175,18 @@ public class ProductService {
 		cart.setSum(0);
 		cartRepository.save(cart);
 	}
-	public Page<Product> findByFilter(Long categoryId, String priceRange, Integer rating, String sort, Pageable pageable) {
+	public Page<Product> findByFilter(String keyword, Long categoryId, String priceRange, Integer rating, String sort, Pageable pageable) {
         return productRepository.findAll(
-                new ProductSpecification(categoryId, priceRange, rating, sort),
+                new ProductSpecification(keyword, categoryId, priceRange, rating, sort, true),
                 pageable
         );
+    }
+	public Page<Product> findByFilter(Long categoryId, String priceRange, Integer rating, String sort, Pageable pageable) {
+        return findByFilter(null, categoryId, priceRange, rating, sort, pageable);
+    }
+	public List<Product> searchSuggestions(String keyword, int limit) {
+        if (keyword == null || keyword.trim().isEmpty()) return java.util.Collections.emptyList();
+        return productRepository.searchSuggestions(keyword.trim(), org.springframework.data.domain.PageRequest.of(0, limit));
     }
 }
 

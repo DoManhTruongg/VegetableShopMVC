@@ -37,4 +37,7 @@
 <!-- auth -->
 <script src="${env }/customer/js/auth.js"></script>
 
+<!-- Unified Validation -->
+<script src="${env }/customer/js/validation.js"></script>
+
 

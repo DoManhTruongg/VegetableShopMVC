@@ -55,15 +55,18 @@ public class SecurityConfiguration {
 
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http, DaoAuthenticationProvider authProvider,
-			CustomAuthenticationSuccessHandler successHandler) throws Exception {
+			CustomAuthenticationSuccessHandler successHandler,
+			CustomAuthenticationFailureHandler failureHandler) throws Exception {
 
 		http.authenticationProvider(authProvider)
 				.authorizeHttpRequests(authorize -> authorize
 						.dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.INCLUDE).permitAll()
-						.requestMatchers("/home", "/products/detail/**", "/auth/**",
+						.requestMatchers("/", "/home", "/home/**", "/products", "/products/detail/**", "/products/search-suggestions",
+								"/news", "/news/**", "/auth/**",
 								"/resources/**", "/customer/bootstrap/**",
 								"/customer/js/**", "/customer/css/**",
 								"/customer/img/**", "/customer/images/**",
+								"/administrator/**",
 								"/css/**", "/js/**", "/images/**")
 						.permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
@@ -73,7 +76,7 @@ public class SecurityConfiguration {
 						.loginPage("/auth/login")
 						.loginProcessingUrl("/auth/login")
 						.successHandler(successHandler)
-						.failureUrl("/auth/login?error")
+						.failureHandler(failureHandler)
 						.permitAll())
 				.exceptionHandling(exception -> exception
 						.accessDeniedHandler(customAccessDeniedHandler) // thêm vào đây

@@ -20,6 +20,11 @@ public class SlideService {
         return repo.findAll();
     }
 
+    public org.springframework.data.domain.Page<Slide> searchSlides(String keyword, org.springframework.data.domain.Pageable pageable) {
+        String cleanKeyword = (keyword == null || keyword.trim().isEmpty()) ? null : keyword.trim();
+        return repo.searchSlides(cleanKeyword, pageable);
+    }
+
     public Optional<Slide> findById(int id) {
         return repo.findById(id);
     }

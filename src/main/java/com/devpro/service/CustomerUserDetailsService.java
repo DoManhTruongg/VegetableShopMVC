@@ -29,9 +29,15 @@ public class CustomerUserDetailsService implements UserDetailsService{
 	          throw new UsernameNotFoundException("user not found");
 	      }
 
+	      boolean enabled = !Boolean.FALSE.equals(user.getStatus());
+
 	      return new User(
 	          user.getEmail(),
 	          user.getPassword(),
+	          enabled,
+	          true,
+	          true,
+	          true,
 	          Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + user.getRole().getName().name()))
 	      );
 	  }

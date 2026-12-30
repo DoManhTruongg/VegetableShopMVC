@@ -13,9 +13,11 @@ import com.devpro.model.Product;
 import com.devpro.model.ProductHighlight;
 import com.devpro.model.Slide;
 
+import com.devpro.service.NewsService;
 import com.devpro.service.ProductHighlightService;
 import com.devpro.service.ProductService;
 import com.devpro.service.SlideService;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
@@ -27,6 +29,8 @@ public class CustomerHomeController {
 	private SlideService slideService;
 	@Autowired
 	private ProductHighlightService productHighlightService;
+	@Autowired
+	private NewsService newsService;
 
 	@GetMapping()
 	public String home(Model model) {
@@ -61,6 +65,9 @@ public class CustomerHomeController {
 				.getHighlightsByType(ProductHighlight.HighlightType.TOP_CATEGORY).stream()
 				.map(ProductHighlight::getProduct).toList();
 		model.addAttribute("topCategoryProducts", topCategoryProducts);
+
+		// Latest Published News (3 items)
+		model.addAttribute("latestNews", newsService.getPublishedNews(null, PageRequest.of(0, 3)).getContent());
 
 		return "customer/home";
 	}
