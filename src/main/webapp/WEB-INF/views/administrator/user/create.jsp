@@ -1,129 +1,87 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
 <%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
-<meta charset="utf-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="viewport"
-	content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<meta name="description" content="" />
-<meta name="author" content="" />
-<title>User - SB Admin</title>
-<jsp:include page="/WEB-INF/views/administrator/layout/css.jsp"></jsp:include>
-<!-- Js -->
-<jsp:include page="/WEB-INF/views/administrator/layout/js.jsp"></jsp:include>
-
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thêm Người Dùng - Vegetable Shop Admin</title>
+    <jsp:include page="/WEB-INF/views/administrator/layout/css.jsp" />
 </head>
 <body class="sb-nav-fixed">
-	<!-- header -->
-	<jsp:include page="/WEB-INF/views/administrator/layout/header.jsp"></jsp:include>
-	<!-- end header -->
-	<div id="layoutSidenav">
-		<!-- SideNav -->
-		<jsp:include page="/WEB-INF/views/administrator/layout/sidebar.jsp"></jsp:include>
-		<!-- end SideNav -->
-		<div id="layoutSidenav_content">
-			<main>
-				<div class="container-fluid px-4">
-					<h1 class="mt-4">User</h1>
-					<ol class="breadcrumb mb-4">
-						<li class="breadcrumb-item active">User</li>
-					</ol>
-				</div>
-				<div class="container mt-5">
-					<div class="row">
-						<div class="col-md-8 col-12 mx-auto">
-							<h3>Create a user</h3>
-							<hr />
-							<form:form method="post" action="/admin/users/create"
-								modelAttribute="newUser" enctype="multipart/form-data">
-								<div class="row">
-									<!-- Cột bên trái -->
-									<div class="col-md-6">
-										<div class="mb-3">
-											<c:set var="errorEmail">
-												<form:errors path="email" cssClass="invalid-feedback" />
-											</c:set>
-
-											<label class="form-label">Email:</label>
-											<form:input type="email"
-												class="form-control ${not empty errorEmail ? 'is-invalid' : '' }"
-												path="email" />
-											${errorEmail }
-										</div>
-										<div class="mb-3">
-											<c:set var="errorPassword">
-												<form:errors path="password" cssClass="invalid-feedback" />
-											</c:set>
-
-											<label class="form-label">Password:</label>
-											<form:input type="password"
-												class="form-control ${not empty errorPassword ? 'is-invalid' : '' }"
-												path="password" />
-											${errorPassword }
-										</div>
-										<div class="mb-3">
-											<label class="form-label">Phone number:</label>
-											<form:input type="text" class="form-control" path="phone" />
-										</div>
-										<div class="mb-3 col-12 col-md-6">
-											<label for="avatarFile" class="form-label">Avatar:</label> <input
-												class="form-control" type="file" id="avatarFile"
-												accept=".png, .jpg, .jpeg" name="truongFile" />
-										</div>
-									</div>
-
-									<!-- Cột bên phải -->
-									<div class="col-md-6">
-										<div class="mb-3">
-											<c:set var="errorFullName">
-												<form:errors path="fullName" cssClass="invalid-feedback" />
-											</c:set>
-											<label class="form-label">Full Name:</label>
-											<form:input type="text"
-												class="form-control ${not empty errorFullName ? 'is-invalid' : '' }"
-												path="fullName" />
-											${errorFullName }
-										</div>
-										<div class="mb-3">
-											<label class="form-label">Address:</label>
-											<form:input type="text" class="form-control" path="address" />
-										</div>
-										<div class="mb-3">
-											<label class="form-label">Role:</label>
-											<form:select class="form-select" path="role.id">
-												<form:option value="1">ADMIN</form:option>
-												<form:option value="2">USER</form:option>
-											</form:select>
-										</div>
-										<div class=" col-12 mb-3">
-											<img style="max-height: 250px; display: none;"
-												alt="avatar preview" id="avatarPreview" />
-										</div>
-									</div>
-								</div>
-
-								<div class="row">
-									<div class="col-md-6 mb-4 ">
-										<button type="submit" class="btn btn-primary">Create</button>
-									</div>
-								</div>
-							</form:form>
-						</div>
-					</div>
-				</div>
-
-			</main>
-			<!-- Footer -->
-			<jsp:include page="/WEB-INF/views/administrator/layout/footer.jsp"></jsp:include>
-			<!-- end Footer -->
-		</div>
-	</div>
-
-
-
+    <jsp:include page="/WEB-INF/views/administrator/layout/header.jsp" />
+    <div id="layoutSidenav">
+        <jsp:include page="/WEB-INF/views/administrator/layout/sidebar.jsp" />
+        <div id="layoutSidenav_content">
+            <main>
+                <div class="container-fluid px-3 px-md-4">
+                    <div class="vs-page-header">
+                        <h1 class="vs-page-title">Thêm Người Dùng Mới</h1>
+                        <a href="/admin/users" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                            <i class="fas fa-arrow-left me-1"></i> Quay lại
+                        </a>
+                    </div>
+                    <div class="vs-card" style="max-width:860px;">
+                        <div class="vs-card-body">
+                            <form:form method="post" action="/admin/users/create" modelAttribute="newUser" enctype="multipart/form-data" data-vs-validate="true">
+                                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}" />
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Họ và tên <span class="text-danger">*</span></label>
+                                        <form:input type="text" class="form-control" path="fullName" required="true" />
+                                        <form:errors path="fullName" cssClass="text-danger small" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Email <span class="text-danger">*</span></label>
+                                        <form:input type="email" class="form-control" path="email" required="true" />
+                                        <form:errors path="email" cssClass="text-danger small" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Mật khẩu <span class="text-danger">*</span></label>
+                                        <form:input type="password" class="form-control" path="password" required="true" />
+                                        <form:errors path="password" cssClass="text-danger small" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Số điện thoại <span class="text-danger">*</span></label>
+                                        <form:input type="text" class="form-control" path="phone" required="true" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Địa chỉ <span class="text-danger">*</span></label>
+                                        <form:input type="text" class="form-control" path="address" required="true" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Vai trò</label>
+                                        <form:select class="form-select" path="role.id">
+                                            <c:forEach var="r" items="${roles}">
+                                                <form:option value="${r.id}">${r.name}</form:option>
+                                            </c:forEach>
+                                        </form:select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Trạng thái</label>
+                                        <form:select class="form-select" path="status">
+                                            <form:option value="true">Hoạt động</form:option>
+                                            <form:option value="false">Đã khóa</form:option>
+                                        </form:select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Ảnh đại diện</label>
+                                        <input class="form-control" type="file" accept=".png,.jpg,.jpeg,.webp" name="truongFile" />
+                                    </div>
+                                </div>
+                                <div class="d-flex gap-2 mt-4">
+                                    <button type="submit" class="btn btn-vs-primary px-4"><i class="fas fa-save me-1"></i> Tạo tài khoản</button>
+                                    <a href="/admin/users" class="btn btn-outline-secondary">Hủy</a>
+                                </div>
+                            </form:form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <jsp:include page="/WEB-INF/views/administrator/layout/footer.jsp" />
+        </div>
+    </div>
+    <jsp:include page="/WEB-INF/views/administrator/layout/js.jsp" />
 </body>
 </html>

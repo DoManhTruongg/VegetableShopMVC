@@ -82,7 +82,7 @@
 										</span> <!-- Form ẩn để fallback -->
 											<form class="remove-form" style="display: none;"
 												method="post"
-												action="${env}/products/delete-cart-product/${cartItem.id}">
+												action="${env}/products/delete-cart-product/${cartItem.product.id}">
 												<input type="hidden" name="${_csrf.parameterName}"
 													value="${_csrf.token}" />
 											</form></td>
@@ -109,6 +109,12 @@
 					<div class="summary-total">
 						<label>Tổng</label>
 						<div id="summary-total">${totalPrice}</div>
+					</div>
+
+					<div class="alert alert-success py-2 px-3 small mb-3">
+						<i class="fa-solid fa-ticket me-1"></i>
+						Có mã giảm giá? Bạn có thể áp dụng ở bước thanh toán hoặc xem
+						<a href="/vouchers" class="fw-semibold text-success">Kho Voucher</a>.
 					</div>
 
 					<form action="${pageContext.request.contextPath}/order/checkout"

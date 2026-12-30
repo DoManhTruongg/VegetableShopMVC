@@ -53,6 +53,19 @@ public class Order implements Serializable {
 	@Column(nullable = false)
 	private double total;
 
+	@Column(name = "subtotal", nullable = false)
+	private double subtotal;
+
+	@Column(name = "discount_amount", nullable = false)
+	private double discountAmount;
+
+	@Column(name = "voucher_code", length = 50)
+	private String voucherCode;
+
+	@ManyToOne
+	@JoinColumn(name = "voucher_id")
+	private Voucher voucher;
+
 	@Column(name = "payment_method", length = 50, nullable = false)
 	private String paymentMethod = "COD";
 
@@ -121,6 +134,38 @@ public class Order implements Serializable {
 
 	public void setTotal(double total) {
 		this.total = total;
+	}
+
+	public double getSubtotal() {
+		return subtotal;
+	}
+
+	public void setSubtotal(double subtotal) {
+		this.subtotal = subtotal;
+	}
+
+	public double getDiscountAmount() {
+		return discountAmount;
+	}
+
+	public void setDiscountAmount(double discountAmount) {
+		this.discountAmount = discountAmount;
+	}
+
+	public String getVoucherCode() {
+		return voucherCode;
+	}
+
+	public void setVoucherCode(String voucherCode) {
+		this.voucherCode = voucherCode;
+	}
+
+	public Voucher getVoucher() {
+		return voucher;
+	}
+
+	public void setVoucher(Voucher voucher) {
+		this.voucher = voucher;
 	}
 
 	public List<OrderItem> getItems() {

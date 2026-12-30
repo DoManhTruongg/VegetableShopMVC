@@ -1,0 +1,582 @@
+/* =====================================================================
+   Vegetable Shop - Unified UI/UX & Responsive Fixes
+   Breakpoints:
+     Desktop: >= 1200px
+     Laptop:  992px - 1199px
+     Tablet:  768px - 991px
+     Mobile:  < 768px
+   ===================================================================== */
+
+:root {
+    --vs-green: #00B207;
+    --vs-green-dark: #008a05;
+    --vs-green-bright: #00d307;
+    --vs-green-soft: #edf7ed;
+    --vs-ink: #1a1a1a;
+    --vs-muted: #666666;
+    --vs-border: #e6e6e6;
+    --vs-danger: #dc3545;
+    --vs-radius: 12px;
+    --vs-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    color: var(--vs-ink);
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Smooth hover & focus transitions */
+a,
+button,
+.btn,
+.form-control,
+.form-select,
+.product-card,
+.mini-product-box,
+.news-card {
+    transition: all 0.2s ease;
+}
+
+/* =====================================================================
+   Unified Form Validation Styling (Frontend + Backend)
+   ===================================================================== */
+.vs-field-error {
+    display: block;
+    color: var(--vs-danger);
+    font-size: 0.8125rem;
+    margin-top: 0.3rem;
+    min-height: 1.05rem;
+    line-height: 1.35;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: var(--vs-danger) !important;
+    background-image: none;
+    box-shadow: 0 0 0 0.15rem rgba(220, 53, 69, 0.12);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--vs-green) !important;
+    box-shadow: 0 0 0 0.15rem rgba(0, 178, 7, 0.12);
+}
+
+.vs-password-wrapper {
+    position: relative;
+}
+
+.vs-password-wrapper .form-control {
+    padding-right: 2.75rem;
+}
+
+.vs-toggle-pwd {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 1;
+    z-index: 5;
+}
+
+.vs-toggle-pwd:hover {
+    color: var(--vs-green);
+}
+
+.vs-strength-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: #e5e7eb;
+    overflow: hidden;
+    margin-top: 0.4rem;
+}
+
+.vs-strength-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+/* =====================================================================
+   Header & Navigation Responsive
+   ===================================================================== */
+.vs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    flex-wrap: nowrap;
+}
+
+.vs-header .logo-vegetable {
+    max-height: 130px;
+    width: auto;
+    object-fit: contain;
+}
+
+.vs-header .t-search {
+    flex: 1 1 auto;
+    max-width: 520px;
+    width: auto !important;
+    margin: 0 !important;
+}
+
+.vs-header .vs-search-input {
+    width: 100% !important;
+    height: 46px !important;
+    padding-left: 2.6rem !important;
+    padding-right: 6.8rem !important;
+    border: 1.5px solid var(--vs-border);
+    font-size: 0.95rem;
+}
+
+.vs-header .vs-search-input:focus {
+    border-color: var(--vs-green);
+    box-shadow: 0 0 0 0.15rem rgba(0, 178, 7, 0.15);
+}
+
+.vs-header .vs-search-btn {
+    height: 46px !important;
+    background-color: var(--vs-green) !important;
+    color: #fff !important;
+    font-weight: 600;
+    border: none;
+    padding: 0 1.25rem;
+}
+
+.vs-header .vs-search-btn:hover {
+    background-color: var(--vs-green-dark) !important;
+}
+
+.vs-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+}
+
+.vs-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--vs-border);
+    border-radius: 8px;
+    background: #fff;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.vs-hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--vs-ink);
+    border-radius: 2px;
+}
+
+.vs-navbar .vs-nav-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* =====================================================================
+   Home Page Layout Polish
+   ===================================================================== */
+.vs-home-hero .hero-slide-card {
+    background: linear-gradient(135deg, #f1faf1 0%, #e4f5e4 100%);
+    border-radius: 16px;
+    padding: 2.5rem 3rem 4rem;
+    height: 450px;
+    display: flex;
+    align-items: center;
+}
+
+.vs-home-hero .hero-slide-title {
+    font-size: clamp(1.75rem, 3.8vw, 3.25rem);
+    font-weight: 700;
+    color: #002e03;
+    line-height: 1.18;
+}
+
+.vs-home-hero .hero-slide-img {
+    max-height: 330px;
+    width: 100%;
+    object-fit: contain;
+}
+
+.vs-featured-section {
+    padding: 3rem 0 2rem;
+    margin-top: 0 !important;
+    height: auto !important;
+}
+
+.vs-featured-section .mySwiper {
+    width: 100% !important;
+    padding: 0.5rem 0.25rem 1.25rem;
+}
+
+.vs-featured-section .swiper-slide {
+    width: auto !important;
+    height: auto !important;
+    display: flex;
+}
+
+.vs-product-card {
+    width: 100% !important;
+    height: 100%;
+    border: 1px solid var(--vs-border);
+    border-radius: var(--vs-radius);
+    background: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.vs-product-card:hover {
+    border-color: var(--vs-green);
+    box-shadow: 0 8px 20px rgba(0, 178, 7, 0.12);
+    transform: translateY(-3px);
+}
+
+.vs-product-card-img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+    background: #f8faf8;
+}
+
+.vs-product-card-body {
+    padding: 0.9rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-grow: 1;
+}
+
+.vs-product-card-title {
+    color: var(--vs-ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.35;
+}
+
+.vs-product-card-title:hover {
+    color: var(--vs-green);
+}
+
+.vs-product-card-price {
+    color: var(--vs-green-dark);
+    font-weight: 700;
+    font-size: 1rem;
+    margin: 0.3rem 0 0;
+}
+
+.vs-cart-circle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #d1fae5;
+    background: #f0fdf4;
+    color: var(--vs-green-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.vs-cart-circle-btn:hover {
+    background: var(--vs-green);
+    border-color: var(--vs-green);
+    color: #fff;
+}
+
+/* Hot deals / mini product section */
+.vs-hot-deals {
+    margin-top: 0 !important;
+    padding: 2.5rem 0 !important;
+    width: 100% !important;
+}
+
+.vs-mini-card {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.7rem;
+    border: 1px solid var(--vs-border);
+    border-radius: 10px;
+    background: #fff;
+    margin-bottom: 0.85rem;
+}
+
+.vs-mini-card:hover {
+    border-color: var(--vs-green);
+    box-shadow: var(--vs-shadow);
+}
+
+.vs-mini-card-img {
+    width: 78px;
+    height: 78px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: #f8faf8;
+}
+
+.vs-mini-card-info {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.vs-promo-card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 360px;
+    width: 100%;
+    box-shadow: var(--vs-shadow);
+}
+
+.vs-promo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.vs-promo-card:hover img {
+    transform: scale(1.04);
+}
+
+.vs-promo-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.08) 65%);
+}
+
+/* Category Slider */
+.vs-category-container {
+    position: relative;
+    padding: 0 2.5rem;
+}
+
+.vs-category-nav-btn {
+    width: 38px;
+    height: 38px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+}
+
+.vs-category-nav-btn.prev {
+    left: 0;
+}
+
+.vs-category-nav-btn.next {
+    right: 0;
+}
+
+/* Auth Card Unified */
+.vs-auth-section {
+    min-height: calc(100vh - 280px);
+    padding: 3rem 1rem;
+    background: linear-gradient(180deg, #f5fbf5 0%, #ffffff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vs-auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: #fff;
+    border: 1px solid var(--vs-border);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+    padding: 2.25rem 2rem;
+}
+
+.vs-auth-card.wide {
+    max-width: 560px;
+}
+
+.vs-auth-submit {
+    background: var(--vs-green);
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    height: 46px;
+    border-radius: 999px;
+}
+
+.vs-auth-submit:hover {
+    background: var(--vs-green-dark);
+    color: #fff;
+}
+
+/* Responsive Container Override for inner pages */
+.vs-content-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Cart Table Mobile Overflow Protection */
+.cart-card {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* =====================================================================
+   Laptop (992px - 1199px)
+   ===================================================================== */
+@media (max-width: 1199.98px) {
+    .vs-home-hero .hero-slide-card {
+        padding: 2rem;
+    }
+
+    .vs-header .t-search {
+        max-width: 400px;
+    }
+}
+
+/* =====================================================================
+   Tablet (768px - 991px)
+   ===================================================================== */
+@media (max-width: 991.98px) {
+    .vs-header {
+        flex-wrap: wrap;
+    }
+
+    .vs-header .t-search {
+        order: 3;
+        max-width: 100%;
+        width: 100% !important;
+        flex: 0 0 100%;
+    }
+
+    .vs-hamburger {
+        display: inline-flex;
+    }
+
+    .vs-navbar .navbar-collapse {
+        background: #1f2937;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        margin-top: 0.5rem;
+    }
+
+    .vs-home-hero .hero-slide-card {
+        padding: 1.75rem 1.5rem;
+        text-align: center;
+    }
+
+    .vs-promo-card {
+        height: 300px;
+    }
+
+    .cart-grid {
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+    }
+}
+
+/* =====================================================================
+   Mobile (< 768px)
+   ===================================================================== */
+@media (max-width: 767.98px) {
+    .vs-header .logo-vegetable {
+        max-height: 44px;
+    }
+
+    .vs-header .vs-search-btn {
+        padding: 0 0.9rem;
+        font-size: 0.85rem;
+    }
+
+    .vs-header .vs-search-input {
+        padding-right: 5.5rem !important;
+        font-size: 0.875rem;
+    }
+
+    .vs-home-hero .hero-slide-card {
+        height: auto;
+        min-height: 480px;
+        padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .vs-home-hero .hero-slide-img {
+        max-height: 220px;
+        margin-top: 1.25rem;
+    }
+
+    .vs-category-container {
+        padding: 0 1.75rem;
+    }
+
+    .vs-product-card-img {
+        height: 165px;
+    }
+
+    .vs-auth-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .container[style*="width: 75%"],
+    section[style*="width: 75%"],
+    div[style*="width: 75%"],
+    .cart-grid[style*="width: 75%"] {
+        width: 100% !important;
+        padding-left: 0.75rem !important;
+        padding-right: 0.75rem !important;
+    }
+
+    .vs-table-stack {
+        font-size: 0.85rem;
+    }
+
+    .cart-table th,
+    .cart-table td {
+        padding: 0.6rem 0.45rem !important;
+        white-space: nowrap;
+    }
+
+    .vs-pagination-bar {
+        justify-content: center !important;
+        text-align: center;
+    }
+}

@@ -50,6 +50,8 @@ public class OrderService {
 			total += item.getQuantity() * item.getPrice();
 			order.getItems().add(orderItem);
 		}
+		order.setSubtotal(total);
+		order.setDiscountAmount(0);
 		order.setTotal(total);
 		return order; // chưa save
 	}
@@ -78,6 +80,12 @@ public class OrderService {
 
 	public List<Order> getAllOrders() {
 		return orderRepository.findAll();
+	}
+
+	public org.springframework.data.domain.Page<Order> getAdminOrders(String keyword, String status, Date startDate, Date endDate, org.springframework.data.domain.Pageable pageable) {
+		String cleanKeyword = (keyword == null || keyword.trim().isEmpty()) ? null : keyword.trim();
+		String cleanStatus = (status == null || status.trim().isEmpty()) ? null : status.trim();
+		return orderRepository.findAdminOrders(cleanKeyword, cleanStatus, startDate, endDate, pageable);
 	}
 
 	public Order getOrderById(Integer id) {

@@ -1,8 +1,7 @@
-@import
-	url('https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Dancing+Script:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap')
-	;
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Alegreya+Sans:ital,wght@0,100;0,300;0,400;0,500;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Dancing+Script:wght@400..700&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
-html, body {
+html,
+body {
 	margin: 0;
 	padding: 0;
 	box-sizing: border-box;
@@ -10,7 +9,9 @@ html, body {
 	overflow-x: hidden;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
 	box-sizing: inherit;
 }
 
@@ -21,15 +22,15 @@ html, body {
 
 /* Header */
 header {
-	height: 150px;
-	width: 75% !important;
+	height: auto;
+	width: 100% !important;
 }
 
 .logo-vegetable {
-	width: 190px;
-	height: 190px;
-	margin-left: 20px;
-	color: #FFFFFF;
+	height: 130px;
+	width: auto;
+	margin-left: 0;
+	object-fit: contain;
 }
 
 .fa-clover {
@@ -90,7 +91,8 @@ input.form-control {
 	font-weight: 500;
 }
 
-.navbar-dark .nav-link:hover, .navbar-dark .nav-link.active {
+.navbar-dark .nav-link:hover,
+.navbar-dark .nav-link.active {
 	color: #fff;
 }
 
@@ -138,14 +140,14 @@ input.form-control {
 	color: #999;
 }
 
-.dropdown-menu.categories li:hover .dropdown-item, .dropdown-menu.categories .dropdown-item:hover
-	{
+.dropdown-menu.categories li:hover .dropdown-item,
+.dropdown-menu.categories .dropdown-item:hover {
 	background-color: #00b207;
 	color: #fff;
 }
 
-.dropdown-menu.categories li:hover .dropdown-item i, .dropdown-menu.categories .dropdown-item:hover i
-	{
+.dropdown-menu.categories li:hover .dropdown-item i,
+.dropdown-menu.categories .dropdown-item:hover i {
 	color: #fff;
 }
 
@@ -186,7 +188,8 @@ input.form-control {
 }
 
 /* ===== Responsive ===== */
-@media ( max-width : 768px) {
+@media (max-width : 768px) {
+
 	/* Header */
 	header {
 		width: 100% !important;
@@ -224,13 +227,16 @@ input.form-control {
 		z-index: 999;
 		padding: 10px 0;
 	}
+
 	nav.navbar .navbar-nav {
 		flex-direction: column;
 		align-items: flex-start;
 	}
+
 	nav.navbar .nav-item {
 		width: 100%;
 	}
+
 	nav.navbar .nav-link {
 		padding: 10px 20px;
 		width: 100%;
@@ -245,17 +251,21 @@ input.form-control {
 		background-color: #343a40;
 		border-radius: 0;
 	}
+
 	.dropdown-menu.categories .dropdown-item {
 		color: #fff;
 		border-bottom: 1px solid #555;
 	}
+
 	.dropdown-menu.categories .dropdown-item:hover {
 		background-color: #00b207;
 		color: #fff;
 	}
+
 	.cart {
 		display: none;
 	}
+
 	nav.navbar.show {
 		display: flex;
 	}
@@ -444,7 +454,8 @@ input.form-control {
 	background-color: #e8f5e9;
 }
 
-.service-item:hover i, .service-item:hover h6 {
+.service-item:hover i,
+.service-item:hover h6 {
 	color: #00b207;
 }
 
@@ -550,7 +561,8 @@ input.form-control {
 	font-size: 14px;
 }
 
-.slick-prev:before, .slick-next:before {
+.slick-prev:before,
+.slick-next:before {
 	color: #36b37e;
 	font-size: 30px;
 }
@@ -654,8 +666,8 @@ input.form-control {
 	transform: scale(1.1);
 }
 
-.mini-product-info:hover .mini-price, .mini-product-info:hover .mini-rating
-	{
+.mini-product-info:hover .mini-price,
+.mini-product-info:hover .mini-rating {
 	opacity: 0;
 	visibility: hidden;
 }
@@ -684,7 +696,8 @@ input.form-control {
 	align-items: center;
 	justify-content: space-between;
 	padding: 16px;
-	height: 230px; /* 👈 thêm chiều cao cố định cho tất cả box */
+	height: 230px;
+	/* 👈 thêm chiều cao cố định cho tất cả box */
 	box-sizing: border-box;
 }
 
@@ -698,7 +711,8 @@ input.form-control {
 	color: #1A1A1A;
 	font-weight: 500;
 	text-align: center;
-	height: 42px; /* 👈 cố định chiều cao tên */
+	height: 42px;
+	/* 👈 cố định chiều cao tên */
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -712,7 +726,8 @@ input.form-control {
 	color: #666;
 	font-size: 0.9rem;
 	margin-top: 4px;
-	height: 24px; /* 👈 cố định chiều cao giá */
+	height: 24px;
+	/* 👈 cố định chiều cao giá */
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -935,7 +950,8 @@ img {
 	justify-content: center;
 }
 
-.slick-prev, .slick-next {
+.slick-prev,
+.slick-next {
 	display: none !important;
 	visibility: hidden !important;
 	opacity: 0 !important;
@@ -1001,7 +1017,8 @@ img {
 	line-height: 1.7;
 }
 
-.footer-content .col-md-3, .footer-content .col-md-2 {
+.footer-content .col-md-3,
+.footer-content .col-md-2 {
 	padding-left: 25px;
 	padding-right: 25px;
 }
@@ -1023,7 +1040,8 @@ img {
 	color: #fff;
 }
 
-.app-buttons img, .payment-icons img {
+.app-buttons img,
+.payment-icons img {
 	filter: grayscale(100%);
 	opacity: 0.85;
 	transition: all 0.3s ease;

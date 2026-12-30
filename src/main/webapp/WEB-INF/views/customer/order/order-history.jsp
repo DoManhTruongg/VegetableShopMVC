@@ -47,14 +47,21 @@
 								</div>
 
 								<!-- Bên phải: tổng tiền đơn hàng -->
-								<div class="summary-total-history text-end d-flex">
-									<label style="font-weight: 500; margin-right: 20px;">Tổng
-										đơn hàng: </label>
-									<div style="font-size: 18px; font-weight: 600;">
-										<fmt:formatNumber value="${order.total}" type="number" pattern="#,###" />
-										₫
+								<div class="summary-total-history text-end d-flex align-items-center flex-wrap gap-3">
+									<div class="text-end">
+										<c:if test="${order.discountAmount > 0}">
+											<div class="small text-muted">
+												Tạm tính: <fmt:formatNumber value="${order.subtotal > 0 ? order.subtotal : order.total}" type="number" pattern="#,###" /> ₫
+												· Giảm (<span class="text-success fw-semibold">${order.voucherCode}</span>):
+												<span class="text-danger">-<fmt:formatNumber value="${order.discountAmount}" type="number" pattern="#,###" /> ₫</span>
+											</div>
+										</c:if>
+										<div style="font-size: 18px; font-weight: 600;">
+											Tổng đơn hàng:
+											<span class="text-success"><fmt:formatNumber value="${order.total}" type="number" pattern="#,###" /> ₫</span>
+										</div>
 									</div>
-									<div style="margin-left: 30px;">
+									<div>
 										<c:choose>
 											<c:when test="${order.status == 'PENDING'}">
 												<form method="post" action="${env}/order/cancel/${order.id}"

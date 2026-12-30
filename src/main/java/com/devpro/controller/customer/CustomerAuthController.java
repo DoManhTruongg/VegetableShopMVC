@@ -1,20 +1,19 @@
 package com.devpro.controller.customer;
 
-import java.util.List;
-
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.devpro.dto.RegisterDTO;
 import com.devpro.model.Role;
 import com.devpro.model.User;
+import com.devpro.repository.RoleRepository;
 import com.devpro.service.UserService;
 
 import jakarta.validation.Valid;
@@ -23,52 +22,67 @@ import jakarta.validation.Valid;
 @RequestMapping("/auth")
 public class CustomerAuthController {
 
-	private final UserService userService;
-	private final PasswordEncoder passwordEncoder;
+    private final UserService userService;
+    private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
-	public CustomerAuthController(UserService userService, PasswordEncoder passwordEncoder) {
+    public CustomerAuthController(UserService userService,
+                                  RoleRepository roleRepository,
+                                  PasswordEncoder passwordEncoder) {
+        this.userService = userService;
+        this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
-		this.userService = userService;
-		this.passwordEncoder = passwordEncoder;
-	}
+    @GetMapping("/registers")
+    public String register(Model model) {
+        model.addAttribute("userRegister", new RegisterDTO());
+        return "customer/auth/register";
+    }
 
-	@GetMapping("/registers")
-	public String register(Model model) {
-		model.addAttribute("userRegister", new RegisterDTO());
+    @PostMapping("/register")
+    public String postRegister(@ModelAttribute("userRegister") @Valid RegisterDTO registerDTO,
+                               BindingResult bindingResult,
+                               RedirectAttributes redirectAttributes) {
 
-		return "customer/auth/register";
-	}
+        if (bindingResult.hasErrors()) {
+            // Never return plaintext password back to the view
+            registerDTO.setPassword("");
+            registerDTO.setConfirmPassword("");
+            return "customer/auth/register";
+        }
 
-	@PostMapping("/register")
-	public String postRegister(@ModelAttribute("userRegister") @Valid RegisterDTO registerDTO,
-			BindingResult bindingResult) {
-		List<FieldError> errors = bindingResult.getFieldErrors();
-		for (FieldError error : errors) {
-			System.out.println(error.getField() + " - " + error.getDefaultMessage());
-		}
+        String normalizedEmail = registerDTO.getEmail().trim().toLowerCase();
+        String hashPassword = this.passwordEncoder.encode(registerDTO.getPassword());
 
-		if (bindingResult.hasErrors()) {
-			return "customer/auth/register";
-		}
-		String hashPassword = this.passwordEncoder.encode(registerDTO.getPassword());
-		registerDTO.setPassword(hashPassword);
+        User user = new User();
+        user.setFullName((registerDTO.getFirstName().trim() + " " + registerDTO.getLastName().trim()).trim());
+        user.setEmail(normalizedEmail);
+        user.setPassword(hashPassword);
+        user.setPhone(registerDTO.getPhoneNum().trim());
+        user.setAddress(""); // Default empty string to satisfy NOT NULL constraint
+        user.setStatus(true);
 
-		User user = this.userService.registerDTOtoUser(registerDTO);
-		Role defaultRole = new Role();
-		defaultRole.setId(2);
-		defaultRole.setName(Role.RoleName.USER);
-		user.setRole(defaultRole);
-		this.userService.save(user);
-		return "redirect:/auth/login";
-	}
+        Role defaultRole = roleRepository.findById(2).orElseGet(() -> {
+            Role r = new Role();
+            r.setId(2);
+            r.setName(Role.RoleName.USER);
+            return r;
+        });
+        user.setRole(defaultRole);
+        this.userService.save(user);
 
-	@GetMapping("/login")
-	public String getLogin(Model model) {
-		return "customer/auth/login";
-	}
+        redirectAttributes.addFlashAttribute("registerSuccess", "Đăng ký tài khoản thành công! Vui lòng đăng nhập.");
+        return "redirect:/auth/login";
+    }
 
-	@GetMapping("/logout-success")
-	public String logoutSuccess() {
-		return "customer/auth/logout-success";
-	}
+    @GetMapping("/login")
+    public String getLogin(Model model) {
+        return "customer/auth/login";
+    }
+
+    @GetMapping("/logout-success")
+    public String logoutSuccess() {
+        return "customer/auth/logout-success";
+    }
 }
